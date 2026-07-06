@@ -1,0 +1,30 @@
+[
+  {
+    "id": "openai-4o-no-prompt",
+    "provider": "openai",
+    "model": "gpt-4o-transcribe",
+    "promptMode": "none",
+    "language": "en"
+  },
+  {
+    "id": "openai-4o-verbatim",
+    "provider": "openai",
+    "model": "gpt-4o-transcribe",
+    "promptMode": "verbatim",
+    "language": "en"
+  },
+  {
+    "id": "openai-4o-context",
+    "provider": "openai",
+    "model": "gpt-4o-transcribe",
+    "promptMode": "context",
+    "language": "en"
+  },
+  {
+    "id": "openai-mini-context",
+    "provider": "openai",
+    "model": "gpt-4o-mini-transcribe-2025-12-15",
+    "promptMode": "context",
+    "language": "en"
+  }
+]
