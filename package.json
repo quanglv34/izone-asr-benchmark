@@ -4,48 +4,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp dev --port 3000",
-    "build": "vp build",
-    "preview": "vp preview",
-    "deploy": "bun run build && wrangler deploy",
-    "cf-typegen": "wrangler types",
-    "db:migrate:local": "wrangler d1 migrations apply izone-asr-reviews --local",
-    "db:migrate:remote": "wrangler d1 migrations apply izone-asr-reviews --remote",
-    "db:seed:local": "wrangler d1 execute izone-asr-reviews --local --file=seed.sql",
-    "db:seed:remote": "wrangler d1 execute izone-asr-reviews --remote --file=seed.sql",
-    "prepare": "vp config",
     "asr": "bun run src/cli.ts",
     "transcribe": "bun run src/cli.ts transcribe",
     "benchmark": "bun run src/cli.ts benchmark",
     "evaluate": "bun run src/cli.ts evaluate",
     "export-d1": "bun run src/cli.ts export-d1",
+    "export-csv": "bun run src/cli.ts export-csv",
     "typecheck": "tsc --noEmit",
     "test": "bun test"
   },
   "dependencies": {
-    "@orpc/client": "latest",
-    "@orpc/server": "latest",
-    "@tanstack/react-router": "latest",
-    "@tanstack/react-start": "latest",
-    "lucide-react": "latest",
     "openai": "latest",
-    "react": "latest",
-    "react-dom": "latest",
     "zod": "latest"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "latest",
-    "@cloudflare/workers-types": "latest",
     "@types/bun": "latest",
-    "@types/react": "latest",
-    "@types/react-dom": "latest",
-    "@vitejs/plugin-react": "latest",
-    "typescript": "latest",
-    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
-    "vite-plus": "latest",
-    "wrangler": "latest"
-  },
-  "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@latest"
+    "typescript": "latest"
   }
 }

@@ -31,24 +31,6 @@ cp .env.example .env
 
 Set `OPENAI_API_KEY` in `.env`. Bun loads `.env` automatically.
 
-## Reviewer application
-
-The repository also contains a Vite+ / TanStack Start reviewer application backed by Cloudflare D1. oRPC provides the typed API between the React routes and Worker runtime.
-
-```bash
-bun run db:migrate:local
-bun run db:seed:local
-bun run dev
-```
-
-Open `http://localhost:3000`. The included `seed.sql` is demonstration data, not benchmark evidence.
-
-Dashboard reads are public. Review writes require the `REVIEW_TOKEN` Worker secret. For local development, create an ignored `.dev.vars` file:
-
-```text
-REVIEW_TOKEN=replace-with-a-long-random-value
-```
-
 ## Quick test of one recording
 
 ```bash
@@ -112,42 +94,18 @@ bun run evaluate \
 
 Do not change prompts, terms, or normalization rules after looking at the frozen test-set result. Tune on a speaker-disjoint development set and run the test set only for final comparisons.
 
-### Publish a benchmark run to D1
+### Export to CSV
 
-Convert the manifest and raw results into an idempotent SQL import. Metrics are recalculated during export.
+Export the evaluation report to CSV for analysis in spreadsheets:
 
 ```bash
-bun run export-d1 \
+bun run export-csv \
   --manifest data/samples.jsonl \
   --results runs/pilot-001/results.jsonl \
-  --out runs/pilot-001/d1-import.sql
-
-wrangler d1 execute izone-asr-reviews \
-  --remote \
-  --file=runs/pilot-001/d1-import.sql
+  --out runs/pilot-001/report.csv
 ```
 
-Set `metadata.audioUrl` in a sample to expose an original-audio player in the review screen. Use an authenticated or appropriately access-controlled object URL for real learner recordings.
-
-## Cloudflare deployment
-
-Create and bind the production database:
-
-```bash
-wrangler login
-wrangler d1 create izone-asr-reviews
-```
-
-Replace `REPLACE_WITH_D1_DATABASE_ID` in `wrangler.jsonc` with the returned ID, then run:
-
-```bash
-bun run db:migrate:remote
-bun run db:seed:remote       # demo only; omit for real data
-wrangler secret put REVIEW_TOKEN
-bun run deploy
-```
-
-Cloudflare Access or another identity layer is recommended before exposing identifiable student data. The shared review key protects writes, but it is not a substitute for user authentication or authorization.
+The CSV includes columns for experiment_id, provider, model, prompt_mode, WER, CER, grammar error rate, disfluency F1, insertion rate, proper noun recall, and average latency.
 
 ## Output contract
 
@@ -177,8 +135,6 @@ GPT transcription models do not provide word timestamps through this endpoint, s
 ```bash
 bun run typecheck
 bun test
-vp check
-bun run build
 ```
 
 Key code:
@@ -187,9 +143,7 @@ Key code:
 - `src/prompt.ts`: versioned prompt arms
 - `src/metrics/text.ts`: IELTS-specific metric counts
 - `src/evaluation.ts`: aggregate report
-- `src/server/router.ts`: oRPC procedures and D1 queries
-- `src/routes/`: TanStack Start reviewer routes
-- `migrations/`: versioned D1 schema
+- `src/commands/export-csv.ts`: CSV export
 - `configs/openai.json`: experiment matrix
 
 ## Next adapters

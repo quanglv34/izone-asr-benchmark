@@ -5,7 +5,3 @@ runs/
 data/audio/*
 !data/audio/.gitkeep
 *.log
-.tanstack/
-.wrangler/
-dist/
-worker-configuration.d.ts
